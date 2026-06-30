@@ -32,8 +32,8 @@ public class Runway {
         this.length = dto.length;
         this.width = dto.width;
         this.surface = dto.surface;
-        this.lighted = dto.lighted != 0;
-        this.closed = dto.closed != 0;
+        this.lighted = dto.lighted;
+        this.closed = dto.closed;
         this.leIdent = dto.leIdent;
         this.leLatitude = dto.leLatitude;
         this.leLongitude = dto.leLongitude;
