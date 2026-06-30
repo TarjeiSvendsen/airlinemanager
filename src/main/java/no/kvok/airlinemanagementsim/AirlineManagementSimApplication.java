@@ -14,11 +14,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 import tools.jackson.core.JacksonException;
-import tools.jackson.databind.ObjectMapper;
 
-import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileReader;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -27,7 +24,7 @@ import java.util.stream.Stream;
 @SpringBootApplication
 public class AirlineManagementSimApplication {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         SpringApplication.run(AirlineManagementSimApplication.class, args);
     }
 
@@ -91,6 +88,16 @@ public class AirlineManagementSimApplication {
                             countries.get(params.get(1)).addTravelStat(Integer.parseInt(params.get(2)),Double.parseDouble(params.get(3)));
                         }
                     });
+
+                    // Acquired from: https://www.kaggle.com/datasets/warnely/warnely-country-risk-dataset
+                    File travelRiskFile = new File("src/main/resources/external/countries/travel_risk.csv");
+                    CSVUtils.performAction(travelRiskFile,(line)->{
+                        List<String> params = CSVUtils.parseLine(line);
+                        if (countries.containsKey(params.get(1))){
+                            countries.get(params.get(1)).setTravelRisk(new Country.TravelRisk(Integer.parseInt(params.get(4)),params.get(5)));
+                        }
+                    });
+
 
                     repository.saveAll(countries.values());
                 } catch (JacksonException e) {
