@@ -10,9 +10,18 @@ import java.util.Map;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
+/**
+ * Utility class to gather commonly used methods for CSV files.
+ * Some are possibly a bit overkill, but fun to write...
+ */
 public class CSVUtils {
 
 
+    /**
+     * Parses the supplied line, and splits it by ","
+     * @param line the line to parse.
+     * @return a list of strings.
+     */
     public static List<String> parseLine(String line) {
         List<String> values = new ArrayList<>();
         boolean inQuotes = false;
@@ -60,7 +69,6 @@ public class CSVUtils {
             throw new RuntimeException(e);
         }
     }
-
 
     /**
      * Performs an action on the String provided by reading the supplied file
