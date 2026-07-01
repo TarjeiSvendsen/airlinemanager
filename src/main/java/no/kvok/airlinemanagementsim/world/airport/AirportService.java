@@ -1,13 +1,18 @@
 package no.kvok.airlinemanagementsim.world.airport;
 
-import jakarta.servlet.http.HttpServletRequest;
+import no.kvok.airlinemanagementsim.utils.CSVUtils;
+import no.kvok.airlinemanagementsim.world.airport.runways.Runway;
+import no.kvok.airlinemanagementsim.world.airport.runways.RunwayDTO;
 import no.kvok.airlinemanagementsim.world.weather.Weather;
-import org.springframework.cache.annotation.CacheConfig;
+import org.springframework.boot.ApplicationRunner;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Service;
+import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
+import java.io.File;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -16,6 +21,9 @@ import java.text.DateFormat;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.stream.Stream;
 
 @Service
 public class AirportService{
@@ -71,6 +79,42 @@ public class AirportService{
         }
 
         return airport;
+    }
+
+    /**
+     * Populates MongoDB database with airport and country details.
+     * @param repository airportDetails Repository
+     */
+    @Bean
+    ApplicationRunner airportPopulator(AirportRepository repository) {
+        return args -> {
+            if (repository.existsById("ZHCC")){ // random ass ID, but should still work for confirming the existence of documents in the db.
+
+                System.out.println("Skipping population of airports");
+            }
+            else{
+                Map<String, Airport> airportMap = new HashMap<>();
+                try{
+                    // Acquired from https://ourairports.com/data/
+                    File airportsFile = new File("src/main/resources/external/airports/airports.csv");
+                    CSVUtils.performAction(airportsFile,(line)->{
+                        AirportDTO dto = new AirportDTO(CSVUtils.parseLine(line));
+                        airportMap.put(dto.identification,new Airport(dto));
+                    });
+
+                    // Same source
+                    File runwaysFile = new File("src/main/resources/external/airports/runways.csv");
+                    CSVUtils.performAction(runwaysFile,(line)->{
+                        RunwayDTO dto = new RunwayDTO(CSVUtils.parseLine(line));
+                        airportMap.get(dto.airport).addRunway(new Runway(dto));
+                    });
+                    Stream<Airport> airportStream = airportMap.values().stream().filter((Airport airport) -> !airport.getIcaoCode().isEmpty());
+                    repository.saveAll(airportStream.toList());
+                } catch (JacksonException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        };
     }
 
 }
