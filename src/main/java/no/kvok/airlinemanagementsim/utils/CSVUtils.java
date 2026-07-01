@@ -36,8 +36,7 @@ public class CSVUtils {
      * @param action the action to perform on the string, most likely has to processed by {@link  CSVUtils#parseLine} first.
      */
     public static void performAction(File file, Consumer<String> action){
-        try{
-            BufferedReader reader = new BufferedReader(new FileReader(file));
+        try(BufferedReader reader = new BufferedReader(new FileReader(file));){
             Stream<String> lines = reader.lines().skip(1);
             lines.forEach(action);
         } catch (Exception e) {
