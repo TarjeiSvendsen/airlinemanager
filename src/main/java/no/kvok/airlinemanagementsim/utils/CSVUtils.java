@@ -4,7 +4,9 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
@@ -31,12 +33,42 @@ public class CSVUtils {
     }
 
     /**
+     * Gets the index of the specified named column in the csv file to reduce reliance on magic numbers.
+     * @param file the csv file to get column names from, operates on the assumption that there are column names as the first line.
+     * @param column the column name to get the index for.
+     * @return the index of the specified named column.
+     */
+    public static int getColumnIndex(File file, String column){
+        return getColumnIndexes(file).get(column);
+    }
+
+    /**
+     * Similar to {@link CSVUtils#getColumnIndex(File, String)}, but more useful in the case of handling large files, or just for general optimization I guess.
+     * @param file the csv file to get the columns from.
+     * @return a map with the column name as keys, and the index as the value.
+     */
+    public static Map<String, Integer> getColumnIndexes(File file){
+        try( BufferedReader reader = new BufferedReader(new FileReader(file))){
+            String columns = reader.readLine();
+            String[] columnsSplit = columns.split(",");
+            Map<String,Integer> columnKeys = new HashMap<>(columnsSplit.length);
+            for (int i = 0; i < columnsSplit.length; i++) {
+                columnKeys.put(columnsSplit[i],i);
+            }
+            return columnKeys;
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+
+    /**
      * Performs an action on the String provided by reading the supplied file
      * @param file the supplied csv file
      * @param action the action to perform on the string, most likely has to processed by {@link  CSVUtils#parseLine} first.
      */
     public static void performAction(File file, Consumer<String> action){
-        try(BufferedReader reader = new BufferedReader(new FileReader(file));){
+        try(BufferedReader reader = new BufferedReader(new FileReader(file))){
             Stream<String> lines = reader.lines().skip(1);
             lines.forEach(action);
         } catch (Exception e) {
