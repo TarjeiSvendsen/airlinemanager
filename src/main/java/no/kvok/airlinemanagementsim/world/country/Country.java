@@ -123,6 +123,15 @@ public class Country {
         this.travelStats = travelStats;
     }
 
+    public TravelRisk getTravelRisk() {
+        return travelRisk;
+    }
+
+    public void setTravelRisk(TravelRisk travelRisk) {
+        this.travelRisk = travelRisk;
+    }
 
     public record TravelRisk(int riskScore,String riskTier){}
+    public record TravelRisk(int riskScore, String riskTier){
+    }
 }

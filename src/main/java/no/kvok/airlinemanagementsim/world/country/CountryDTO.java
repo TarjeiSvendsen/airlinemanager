@@ -1,6 +1,7 @@
 package no.kvok.airlinemanagementsim.world.country;
 
 import java.util.List;
+import java.util.Map;
 
 public class CountryDTO {
 
@@ -31,17 +32,17 @@ public class CountryDTO {
      * intermediate-region-code
      * @param lines the list of lines provided by {@link no.kvok.airlinemanagementsim.utils.CSVUtils#parseLine(String)}
      */
-    public CountryDTO(List<String> lines) {
-        this.name = lines.getFirst();
-        this.alpha2 = lines.get(1);
-        this.alpha3 = lines.get(2);
-        this.countryCode = Integer.parseInt(lines.get(3));
-        this.region = lines.get(5);
-        this.subRegion = lines.get(6);
-        if (lines.get(8).isEmpty()) this.regionCode = 0;
-        else this.regionCode = Integer.parseInt(lines.get(8));
-        if (lines.get(9).isEmpty()) this.subRegionCode = 0;
-        else this.subRegionCode = Integer.parseInt(lines.get(9));
+    public CountryDTO(Map<String,Integer> headers, List<String> lines) {
+        this.name = lines.get(headers.get("name"));
+        this.alpha2 = lines.get(headers.get("alpha-2"));
+        this.alpha3 = lines.get(headers.get("alpha-3"));
+        this.countryCode = Integer.parseInt(lines.get(headers.get("country-code")));
+        this.region = lines.get(headers.get("region"));
+        this.subRegion = lines.get(headers.get("sub-region"));
+        if (lines.get(headers.get("region-code")).isEmpty()) this.regionCode = 0;
+        else this.regionCode = Integer.parseInt(lines.get(headers.get("region-code")));
+        if (lines.get(headers.get("sub-region-code")).isEmpty()) this.subRegionCode = 0;
+        else this.subRegionCode = Integer.parseInt(lines.get(headers.get("sub-region-code")));
     }
 
 }

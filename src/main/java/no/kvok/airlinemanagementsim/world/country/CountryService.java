@@ -41,8 +41,9 @@ public class CountryService {
                 try{
                     // Acquired from: https://github.com/lukes/ISO-3166-Countries-with-Regional-Codes/blob/master/all/all.csv
                     File countryFile = new File("src/main/resources/external/countries/iso_countries.csv");
+                    Map<String,Integer> columnHeaders = CSVUtils.getColumnIndexes(countryFile);
                     CSVUtils.performAction(countryFile, (line)-> {
-                        CountryDTO dto = new CountryDTO(CSVUtils.parseLine(line));
+                        CountryDTO dto = new CountryDTO(columnHeaders,CSVUtils.parseLine(line));
                         countries.put(dto.alpha3,new Country(dto));
                     });
 
