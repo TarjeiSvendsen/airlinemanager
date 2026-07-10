@@ -114,13 +114,12 @@ public class CSVUtils {
 
     /**
      * Performs an action on the String provided by reading the supplied file.
-     * Should however not be used when the indexes of the csv lines are important, as a parallel stream is used.
      * @param file the supplied csv file
      * @param action the action to perform on the string, most likely has to processed by {@link  CSVUtils#parseLine} first.
      */
     public static void performAction(File file, Consumer<String> action){
         try(BufferedReader reader = new BufferedReader(new FileReader(file))){
-            Stream<String> lines = reader.lines().parallel().skip(1);
+            Stream<String> lines = reader.lines().skip(1);
             lines.forEach(action);
         } catch (Exception e) {
             throw new RuntimeException(e);
