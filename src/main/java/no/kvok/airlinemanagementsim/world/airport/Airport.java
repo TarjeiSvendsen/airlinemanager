@@ -17,8 +17,8 @@ public class Airport {
     private String name;
     private double elevation;
     private String continent;
-    private String iso_country;
-    private String iso_region;
+    private String isoCountry;
+    private String isoRegion;
     private String municipality;
     private String scheduledService;
     private String icaoCode;
@@ -40,8 +40,8 @@ public class Airport {
         this.name = dto.name;
         this.elevation = dto.elevation;
         this.continent = dto.continent;
-        this.iso_country = dto.iso_country;
-        this.iso_region = dto.iso_region;
+        this.isoCountry = dto.isoCountry;
+        this.isoRegion = dto.isoRegion;
         this.municipality = dto.municipality;
         this.scheduledService = dto.scheduledService;
         this.icaoCode = dto.icaoCode;
@@ -63,8 +63,8 @@ public class Airport {
         this.name = name;
         this.elevation = elevation;
         this.continent = continent;
-        this.iso_country = iso_country;
-        this.iso_region = iso_region;
+        this.isoCountry = iso_country;
+        this.isoRegion = iso_region;
         this.municipality = municipality;
         this.scheduledService = scheduledService;
         this.icaoCode = icaoCode;
@@ -116,20 +116,20 @@ public class Airport {
         this.continent = continent;
     }
 
-    public String getIso_country() {
-        return iso_country;
+    public String getIsoCountry() {
+        return isoCountry;
     }
 
-    public void setIso_country(String iso_country) {
-        this.iso_country = iso_country;
+    public void setIsoCountry(String iso_country) {
+        this.isoCountry = iso_country;
     }
 
-    public String getIso_region() {
-        return iso_region;
+    public String getIsoRegion() {
+        return isoRegion;
     }
 
-    public void setIso_region(String iso_region) {
-        this.iso_region = iso_region;
+    public void setIsoRegion(String iso_region) {
+        this.isoRegion = iso_region;
     }
 
     public String getMunicipality() {

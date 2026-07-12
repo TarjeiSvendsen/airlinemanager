@@ -31,8 +31,8 @@ public class AirportDTO {
     public double longitude;
     public double elevation;
     public String continent;
-    public String iso_country;
-    public String iso_region;
+    public String isoCountry;
+    public String isoRegion;
     public String municipality;
     public String scheduledService;
     public String icaoCode;
@@ -53,8 +53,8 @@ public class AirportDTO {
         else this.elevation = Double.parseDouble(lines.get(6));
 
         this.continent = lines.get(7);
-        this.iso_country = lines.get(8);
-        this.iso_region = lines.get(9);
+        this.isoCountry = lines.get(8);
+        this.isoRegion = lines.get(9);
         this.municipality = lines.get(10);
         this.scheduledService = lines.get(11);
         this.icaoCode = lines.get(12);
