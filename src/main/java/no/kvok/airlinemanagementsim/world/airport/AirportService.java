@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import tools.jackson.core.JacksonException;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -56,6 +57,15 @@ public class AirportService{
         Stream<Airport> airports = airportRepository.findAllByLocationWithin(shape);
         airports = AirportUtils.filterStreamBasedOnRequestParams(airports,requestParams);
         return airports.toList();
+    }
+
+    @Cacheable(cacheNames = "airportAreaMin")
+    public List<AirportController.MinimalAirportDTO> findAllMinimalWithinArea(Shape shape, Map<String,String> requestParams){
+        Stream<Airport> airports = airportRepository.findAllByLocationWithin(shape);
+        airports = AirportUtils.filterStreamBasedOnRequestParams(airports,requestParams);
+        List<AirportController.MinimalAirportDTO> airportDTOS = new ArrayList<>();
+        airports.forEach(airport -> airportDTOS.add(new AirportController.MinimalAirportDTO(airport.getIcaoCode(),airport.getLocation())));
+        return airportDTOS;
     }
 
     public List<Airport> findAll(){

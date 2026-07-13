@@ -18,6 +18,4 @@ public interface AirportRepository extends MongoRepository<Airport, String> {
     Stream<Airport> findAllByType(String type);
 
     Stream<Airport> findAllByLocationWithin(Shape location);
-
-    Stream<Airport> findAirportsByRunways_LengthGreaterThan(double runways_length);
 }

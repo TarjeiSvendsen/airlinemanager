@@ -3,10 +3,12 @@ package no.kvok.airlinemanagementsim.world.airport;
 
 import org.springframework.data.geo.Box;
 import org.springframework.data.geo.Point;
+import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 
@@ -31,11 +33,11 @@ public class AirportController {
     }
 
     @PostMapping("/api/v1/airports")
-    public ResponseEntity<List<Airport>> getAllAirportsWithinBoundary(@RequestBody List<Point> points,@RequestParam Map<String,String> requestParameters){
+    public ResponseEntity<List<MinimalAirportDTO>> getAllAirportsWithinBoundary(@RequestBody List<Point> points,@RequestParam Map<String,String> requestParameters){
 
         Box boundingBox = new Box(points.getFirst(),points.getLast());
 
-        List<Airport> airports = airportService.findAllWithinArea(boundingBox,requestParameters);
+        List<MinimalAirportDTO> airports = airportService.findAllMinimalWithinArea(boundingBox,requestParameters);
 
         return new ResponseEntity<>(airports,HttpStatusCode.valueOf(200));
     }
@@ -52,5 +54,8 @@ public class AirportController {
         List<Airport> airports = airportService.findAirportsByAlpha2CountryCode(alpha2,requestParameters);
         return new ResponseEntity<>(airports,HttpStatusCode.valueOf(200));
     }
+
+
+    public record MinimalAirportDTO (String icaoCode, GeoJsonPoint location) implements Serializable{}
 
 }
