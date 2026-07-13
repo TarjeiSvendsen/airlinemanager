@@ -3,6 +3,7 @@ package no.kvok.airlinemanagementsim.world.airport;
 import no.kvok.airlinemanagementsim.utils.CSVUtils;
 import no.kvok.airlinemanagementsim.world.airport.runways.Runway;
 import no.kvok.airlinemanagementsim.world.airport.runways.RunwayDTO;
+import org.jspecify.annotations.NonNull;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.context.annotation.Bean;
@@ -90,14 +91,7 @@ public class AirportService{
                         RunwayDTO dto = new RunwayDTO(headers,CSVUtils.parseLine(line));
                         airportMap.get(dto.airport).addRunway(new Runway(dto));
                     });
-                    Stream<Airport> airportStream = airportMap.values().stream().filter((Airport airport) -> !airport.getIcaoCode().isEmpty());
-
-                    // Filters away heliports for now, will probably be readded sometime in the future, but unsure...
-                    airportStream = airportStream.filter(airport -> !airport.getType().equals("heliport"));
-                    airportStream = airportStream.filter(airport -> !airport.getType().equals("closed")); // Filters if the airport is closed
-                    airportStream = airportStream.filter(airport -> !airport.getType().equals("balloonport")); // Filters away balloon ports
-                    airportStream = airportStream.filter(airport -> !airport.getType().equals("seaplane_base")); // Filters away seaplane bases
-
+                    Stream<Airport> airportStream = filterAirportStream(airportMap);
 
                     repository.saveAll(airportStream.toList());
                 } catch (JacksonException e) {
@@ -105,6 +99,17 @@ public class AirportService{
                 }
             }
         };
+    }
+
+    private static Stream<Airport> filterAirportStream(Map<String, Airport> airportMap) {
+        Stream<Airport> airportStream = airportMap.values().stream().filter((Airport airport) -> !airport.getIcaoCode().isEmpty());
+
+        // Filters away heliports for now, will probably be readded sometime in the future, but unsure...
+        airportStream = airportStream.filter(airport -> !airport.getType().equals("heliport"));
+        airportStream = airportStream.filter(airport -> !airport.getType().equals("closed")); // Filters if the airport is closed
+        airportStream = airportStream.filter(airport -> !airport.getType().equals("balloonport")); // Filters away balloon ports
+        airportStream = airportStream.filter(airport -> !airport.getType().equals("seaplane_base")); // Filters away seaplane bases
+        return airportStream;
     }
 
 }
