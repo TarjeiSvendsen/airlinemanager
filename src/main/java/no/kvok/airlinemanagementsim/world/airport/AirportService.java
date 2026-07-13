@@ -27,7 +27,7 @@ public class AirportService{
         this.airportRepository = airportRepository;
     }
 
-    @Cacheable("airport")
+    @Cacheable(cacheNames = "airport")
     public Airport findAirportByIcaoCode(String icaoCode){
         return airportRepository.findAirportByIcaoCode(icaoCode);
     }
@@ -37,9 +37,11 @@ public class AirportService{
         return airportRepository.findAirportByIataCode(iataCode);
     }
 
-    @Cacheable(cacheNames = "airports")
-    public Stream<Airport> findAirportsByAlpha2CountryCode(String isoCode){
-        return airportRepository.findAirportsByIsoCountry(isoCode);
+    @Cacheable(cacheNames = "country")
+    public List<Airport> findAirportsByAlpha2CountryCode(String isoCode,Map<String,String> requestParams){
+        Stream<Airport> airports = airportRepository.findAirportsByIsoCountry(isoCode);
+        airports = AirportUtils.filterStreamBasedOnRequestParams(airports,requestParams);
+        return airports.toList();
     }
 
     @Cacheable(cacheNames = "continent")

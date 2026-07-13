@@ -5,10 +5,11 @@ import no.kvok.airlinemanagementsim.world.weather.Weather;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.*;
 
-public class Airport {
+public class Airport implements Serializable {
 
     @Id
     private String identification;

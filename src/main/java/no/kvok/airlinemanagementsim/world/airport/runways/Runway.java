@@ -1,6 +1,8 @@
 package no.kvok.airlinemanagementsim.world.airport.runways;
 
-public class Runway {
+import java.io.Serializable;
+
+public class Runway implements Serializable {
 
     private double length;
     private double width;
