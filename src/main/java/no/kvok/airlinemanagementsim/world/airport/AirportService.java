@@ -12,6 +12,7 @@ import tools.jackson.core.JacksonException;
 
 import java.io.File;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
@@ -90,6 +91,14 @@ public class AirportService{
                         airportMap.get(dto.airport).addRunway(new Runway(dto));
                     });
                     Stream<Airport> airportStream = airportMap.values().stream().filter((Airport airport) -> !airport.getIcaoCode().isEmpty());
+
+                    // Filters away heliports for now, will probably be readded sometime in the future, but unsure...
+                    airportStream = airportStream.filter(airport -> !airport.getType().equals("heliport"));
+                    airportStream = airportStream.filter(airport -> !airport.getType().equals("closed")); // Filters if the airport is closed
+                    airportStream = airportStream.filter(airport -> !airport.getType().equals("balloonport")); // Filters away balloon ports
+                    airportStream = airportStream.filter(airport -> !airport.getType().equals("seaplane_base")); // Filters away seaplane bases
+
+
                     repository.saveAll(airportStream.toList());
                 } catch (JacksonException e) {
                     throw new RuntimeException(e);

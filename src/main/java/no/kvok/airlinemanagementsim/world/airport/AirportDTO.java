@@ -1,6 +1,5 @@
 package no.kvok.airlinemanagementsim.world.airport;
 
-import java.util.Arrays;
 import java.util.List;
 
 // "id",
@@ -37,8 +36,6 @@ public class AirportDTO {
     public String scheduledService;
     public String icaoCode;
     public String iataCode;
-    public String homeLink;
-    public String wikipediaLink;
 
 
     public AirportDTO(List<String> lines){
@@ -59,7 +56,5 @@ public class AirportDTO {
         this.scheduledService = lines.get(11);
         this.icaoCode = lines.get(12);
         this.iataCode = lines.get(13);
-        this.homeLink = lines.get(16);
-        this.wikipediaLink = lines.get(17);
     }
 }

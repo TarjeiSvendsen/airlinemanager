@@ -5,7 +5,6 @@ import no.kvok.airlinemanagementsim.world.weather.Weather;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
 
@@ -23,11 +22,8 @@ public class Airport {
     private String scheduledService;
     private String icaoCode;
     private String iataCode;
-    private String homeLink;
-    private String wikipediaLink;
     GeoJsonPoint location;
     private List<Runway> runways;
-    private Map<LocalDateTime,Weather> weatherInfo;
 
 
     /**
@@ -46,11 +42,8 @@ public class Airport {
         this.scheduledService = dto.scheduledService;
         this.icaoCode = dto.icaoCode;
         this.iataCode = dto.iataCode;
-        this.homeLink = dto.homeLink;
-        this.wikipediaLink = dto.wikipediaLink;
         this.location = new GeoJsonPoint(dto.longitude,dto.latitude);
         this.runways = new ArrayList<>(12);
-        this.weatherInfo = new HashMap<>();
     }
 
     public Airport(){
@@ -69,11 +62,8 @@ public class Airport {
         this.scheduledService = scheduledService;
         this.icaoCode = icaoCode;
         this.iataCode = iataCode;
-        this.homeLink = homeLink;
-        this.wikipediaLink = wikipediaLink;
         this.location = location;
         this.runways = runways;
-        this.weatherInfo = weatherInfo;
     }
 
     public String getIdentification() {
@@ -164,21 +154,6 @@ public class Airport {
         this.iataCode = iataCode;
     }
 
-    public String getHomeLink() {
-        return homeLink;
-    }
-
-    public void setHomeLink(String homeLink) {
-        this.homeLink = homeLink;
-    }
-
-    public String getWikipediaLink() {
-        return wikipediaLink;
-    }
-
-    public void setWikipediaLink(String wikipediaLink) {
-        this.wikipediaLink = wikipediaLink;
-    }
 
     public GeoJsonPoint getLocation() {
         return location;
@@ -200,15 +175,4 @@ public class Airport {
         this.runways = runways;
     }
 
-    public void addWeatherInfo(LocalDateTime date, Weather weather){
-        this.weatherInfo.put(date,weather);
-    }
-
-    public Map<LocalDateTime, Weather> getWeatherInfo() {
-        return weatherInfo;
-    }
-
-    public void setWeatherInfo(Map<LocalDateTime, Weather> weatherInfo) {
-        this.weatherInfo = weatherInfo;
-    }
 }
