@@ -1,10 +1,8 @@
 package no.kvok.airlinemanagementsim.world.airport;
 
 
-import org.springframework.data.domain.Limit;
+import org.springframework.data.geo.Shape;
 import org.springframework.data.mongodb.repository.MongoRepository;
-
-import java.util.List;
 import java.util.stream.Stream;
 
 public interface AirportRepository extends MongoRepository<Airport, String> {
@@ -16,6 +14,10 @@ public interface AirportRepository extends MongoRepository<Airport, String> {
     Stream<Airport> findAirportsByIsoCountry(String isoCountry);
 
     Stream<Airport> findAirportsByContinent(String continent);
+
+    Stream<Airport> findAllByType(String type);
+
+    Stream<Airport> findAllByLocationWithin(Shape location);
 
     Stream<Airport> findAirportsByRunways_LengthGreaterThan(double runways_length);
 }

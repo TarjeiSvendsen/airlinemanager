@@ -6,6 +6,7 @@ import no.kvok.airlinemanagementsim.world.airport.runways.RunwayDTO;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.context.annotation.Bean;
+import org.springframework.data.geo.Shape;
 import org.springframework.stereotype.Service;
 import tools.jackson.core.JacksonException;
 
@@ -46,6 +47,19 @@ public class AirportService{
     public Stream<Airport> findAirportsByRunwayLength(double runwayLength){
         return airportRepository.findAirportsByRunways_LengthGreaterThan(runwayLength);
     }
+
+    public Stream<Airport> findAirportsByType(String type){
+        return airportRepository.findAllByType(type);
+    }
+
+    public Stream<Airport> findAllWithinArea(Shape shape){
+        return airportRepository.findAllByLocationWithin(shape);
+    }
+
+    public List<Airport> findAll(){
+        return airportRepository.findAll();
+    }
+
 
     /**
      * Populates MongoDB database with airport and country details.
