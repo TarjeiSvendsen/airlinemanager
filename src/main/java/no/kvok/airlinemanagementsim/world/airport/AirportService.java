@@ -1,9 +1,9 @@
 package no.kvok.airlinemanagementsim.world.airport;
 
+import no.kvok.airlinemanagementsim.utils.AirportUtils;
 import no.kvok.airlinemanagementsim.utils.CSVUtils;
 import no.kvok.airlinemanagementsim.world.airport.runways.Runway;
 import no.kvok.airlinemanagementsim.world.airport.runways.RunwayDTO;
-import org.jspecify.annotations.NonNull;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.context.annotation.Bean;
@@ -42,20 +42,18 @@ public class AirportService{
         return airportRepository.findAirportsByIsoCountry(isoCode);
     }
 
-    public Stream<Airport> findAirportsByContinentCode(String continentCode){
-        return airportRepository.findAirportsByContinent(continentCode);
+    @Cacheable(cacheNames = "continent")
+    public List<Airport> findAirportsByContinentCode(String continentCode,Map<String,String> requestParams){
+        Stream<Airport> airports = airportRepository.findAirportsByContinent(continentCode);
+        airports = AirportUtils.filterStreamBasedOnRequestParams(airports,requestParams);
+        return airports.toList();
     }
 
-    public Stream<Airport> findAirportsByRunwayLength(double runwayLength){
-        return airportRepository.findAirportsByRunways_LengthGreaterThan(runwayLength);
-    }
-
-    public Stream<Airport> findAirportsByType(String type){
-        return airportRepository.findAllByType(type);
-    }
-
-    public Stream<Airport> findAllWithinArea(Shape shape){
-        return airportRepository.findAllByLocationWithin(shape);
+    @Cacheable(cacheNames = "airportArea")
+    public List<Airport> findAllWithinArea(Shape shape,Map<String,String> requestParams){
+        Stream<Airport> airports = airportRepository.findAllByLocationWithin(shape);
+        airports = AirportUtils.filterStreamBasedOnRequestParams(airports,requestParams);
+        return airports.toList();
     }
 
     public List<Airport> findAll(){

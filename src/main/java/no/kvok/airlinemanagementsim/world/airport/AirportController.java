@@ -1,15 +1,14 @@
 package no.kvok.airlinemanagementsim.world.airport;
 
 
-import com.mongodb.lang.NonNull;
+import org.springframework.data.geo.Box;
+import org.springframework.data.geo.Point;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
-import java.util.stream.Stream;
 
 @RestController
 public class AirportController {
@@ -21,32 +20,36 @@ public class AirportController {
         this.airportService = airportService;
     }
 
-    @GetMapping("/api/v1/airport/{code}")
-    public ResponseEntity<Airport> getAirportByIataCode(@PathVariable String code,@RequestParam @NonNull String idType){
-        Airport airport;
-        if (idType.equals("iata")){
-             airport = airportService.findAirportByIataCode(code);
-        }else {
-            airport = airportService.findAirportByIcaoCode(code);
-        };
-        return new ResponseEntity<>(airport, HttpStatusCode.valueOf(200));
+    @GetMapping("/api/v1/airport/icao/{icaoCode}")
+    public ResponseEntity<Airport> getAirportByIcaoCode(@PathVariable String icaoCode){
+        return new ResponseEntity<>(airportService.findAirportByIcaoCode(icaoCode), HttpStatusCode.valueOf(200));
     }
 
-    @GetMapping("/api/v1/continent/airports/{continentCode}")
-    public ResponseEntity<List<Airport>> getAirportsByContinent(@PathVariable String continentCode){
-        List<Airport> airports = airportService.findAirportsByContinentCode(continentCode).toList();
+    @GetMapping("/api/v1/airport/iata/{iataCode}")
+    public ResponseEntity<Airport> getAirportByIataCode(@PathVariable String iataCode){
+        return new ResponseEntity<>(airportService.findAirportByIataCode(iataCode), HttpStatusCode.valueOf(200));
+    }
+
+    @PostMapping("/api/v1/airports")
+    public ResponseEntity<List<Airport>> getAllAirportsWithinBoundary(@RequestBody List<Point> points,@RequestParam Map<String,String> requestParameters){
+
+        Box boundingBox = new Box(points.getFirst(),points.getLast());
+
+        List<Airport> airports = airportService.findAllWithinArea(boundingBox,requestParameters);
+
         return new ResponseEntity<>(airports,HttpStatusCode.valueOf(200));
     }
 
-    @GetMapping("/api/v1/country/airports/{alpha2}")
-    public ResponseEntity<List<Airport>> getAirportsByRunwayLengthAndCountry(@PathVariable String alpha2,@RequestParam Map<String,String> requestParameters){
-        List<Airport> airports;
-        if (!requestParameters.containsKey("runwayLength")){
-            airports = airportService.findAirportsByAlpha2CountryCode(alpha2).toList();
-        }
-        else{
-            airports = airportService.findAirportsByRunwayLength(Double.parseDouble(requestParameters.get("runwayLength"))).filter((airport) -> Objects.equals(airport.getIsoCountry(), alpha2)).toList();
-        }
+
+    @GetMapping("/api/v1/airports/continent/{continentCode}")
+    public ResponseEntity<List<Airport>> getAirportsByContinent(@PathVariable String continentCode,@RequestParam Map<String,String> requestParameters){
+        List<Airport> airports = airportService.findAirportsByContinentCode(continentCode,requestParameters);
+        return new ResponseEntity<>(airports,HttpStatusCode.valueOf(200));
+    }
+
+    @GetMapping("/api/v1/airports/country/{alpha2}")
+    public ResponseEntity<List<Airport>> getAirportsByCountry(@PathVariable String alpha2,@RequestParam Map<String,String> requestParameters){
+        List<Airport> airports = airportService.findAirportsByAlpha2CountryCode(alpha2,requestParameters);
         return new ResponseEntity<>(airports,HttpStatusCode.valueOf(200));
     }
 
