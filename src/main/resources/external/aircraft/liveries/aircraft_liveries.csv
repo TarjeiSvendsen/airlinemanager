@@ -1,11 +1,4 @@
-aircraft_icao,aircraft_engine_type,aircraft_wing_type,livery_name,livery_landed_url,livery_flight_url
-A319,CM56,rakelet,Base,airplanes/airbus/a319/a319_cm56_rakelet_base_landed.png,airplanes/airbus/a319/a319_cm56_rakelet_base_flight.png
-A319,CM56,sharklet,Base,airplanes/airbus/a319/a319_cm56_sharklet_base_landed.png,airplanes/airbus/a319/a319_cm56_sharklet_base_flight.png
-A319,VM2500,rakelet,Base,airplanes/airbus/a319/a319_vm2500_rakelet_base_landed.png,airplanes/airbus/a319/a319_vm2500_rakelet_base_flight.png
-A319,VM2500,sharklet,Base,airplanes/airbus/a319/a319_vm2500_sharklet_base_landed.png,airplanes/airbus/a319/a319_vm2500_sharklet_base_flight.png
-A319,CM56,rakelet,Allegiant,airplanes/airbus/a319/a319_cm56_rakelet_allegiant_landed.png,airplanes/airbus/a319/a319_cm56_rakelet_allegiant_flight.png
-A319,VM2500,rakelet,Spirit Pixel,airplanes/airbus/a319/a319_cm56_spirit_pixel_landed.png,airplanes/airbus/a319/a319_cm56_spirit_pixel_flight.png
-A319,VM2500,rakelet,Spirit Yellow,airplanes/airbus/a319/a319_vm2500_rakelet_spirit_yellow_landed.png,airplanes/airbus/a319/a319_vm2500_rakelet_spirit_yellow_flight.png
-A319,VM2500,rakelet,Spirit Blue and White,airplanes/airbus/a319/a319_vm2500_rakelet_spirit_blue_landed.png,airplanes/airbus/a319/a319_vm2500_rakelet_spirit_blue_flight.png
-A319,VM2500,rakelet,United New,airplanes/airbus/a319/a319_vm2500_rakelet_united_new_landed.png,airplanes/airbus/a319/a319_vm2500_rakelet_united_new_flight.png
-A319,CM56,rakelet,Virgin America,airplanes/airbus/a319/a319_cm56_rakelet_virgin_america_landed.png,airplanes/airbus/a319/a319_cm56_rakelet_virgin_america_flight.png
+icao,name,variant,wing_end,specific_engine,flight_url,landed_url
+B763,UPS,F,winglet,,images/airplanes/boeing/767/300/767_300f_ups_flight.png,images/airplanes/boeing/767/300/767_300f_ups_landed.png
+A306,UPS,F,regular,,images/airplanes/airbus/a300/600/a300_600f_ups_flight.png,images/airplanes/airbus/a300/600/a300_600f_ups_landed.png
+A359,Base,F,sharklet,,images/airplanes/airbus/a350/f/a350f_base_flight.png,images/airplanes/airbus/a350/f/a350f_base_landed.png
