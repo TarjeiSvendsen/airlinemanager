@@ -3,6 +3,7 @@ package no.kvok.airlinemanagementsim.utils;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -110,6 +111,18 @@ public class CSVUtils {
         return columnKeys;
     }
 
+    /**
+     * Temporary method to just return null when encountering an empty string,
+     * as of now, only needed due to incomplete development milestones file.
+     * @param part the part of the csv line to parse
+     * @return either a LocalDate, or null, depending on if the string is empty.
+     */
+    public static LocalDate parseDate(String part){
+        if (part.isEmpty()){
+            return null;
+        }
+        else return LocalDate.parse(part);
+    }
 
 
     /**
