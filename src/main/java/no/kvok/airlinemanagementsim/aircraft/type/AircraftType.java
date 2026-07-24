@@ -40,13 +40,8 @@ public class AircraftType implements Serializable {
     }
     public AircraftType(AircraftTypeDTO dto) {
         this.icaoCode = dto.getIcaoCode();
-        this.iataCode = dto.getIataCode();
         this.manufacturer = dto.getManufacturer();
-        this.length = dto.getLength();
-        this.wingspan = dto.getWingspan();
         this.model = dto.getModel();
-        this.variant = dto.getVariant();
-        this.family = dto.getFamily();
     }
 
     public String getIcaoCode() {
