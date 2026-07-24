@@ -66,19 +66,19 @@ public class AircraftTypeService {
                     CSVUtils.performAction(aircraftTypeLiveryFile,line -> {
                         List<String> lines = CSVUtils.parseLine(line);
                         AircraftType.LiveryInformation info = new AircraftType.LiveryInformation(
-                                lines.get(headers.get("aircraft_engine_type")),
-                                lines.get(headers.get("aircraft_wing_type")),
-                                lines.get(headers.get("livery_name")),
-                                lines.get(headers.get("livery_landed_url")),
-                                lines.get(headers.get("livery_flight_url"))
+                                lines.get(headers.get("specific_engine")),
+                                lines.get(headers.get("wing_end")),
+                                lines.get(headers.get("name")),
+                                lines.get(headers.get("landed_url")),
+                                lines.get(headers.get("flight_url"))
                                 );
 
-                        if (!liveryMap.containsKey(lines.get(headers.get("aircraft_icao")))){
-                            liveryMap.put(lines.get(headers.get("aircraft_icao")),new ArrayList<>());
-                            liveryMap.get(lines.get(headers.get("aircraft_icao"))).add(info);
+                        if (!liveryMap.containsKey(lines.get(headers.get("icao")))){
+                            liveryMap.put(lines.get(headers.get("icao")),new ArrayList<>());
+                            liveryMap.get(lines.get(headers.get("icao"))).add(info);
                         }
                         else {
-                            liveryMap.get(lines.get(headers.get("aircraft_icao"))).add(info);
+                            liveryMap.get(lines.get(headers.get("icao"))).add(info);
                         }
                     });
                     for (String key: liveryMap.keySet()){
