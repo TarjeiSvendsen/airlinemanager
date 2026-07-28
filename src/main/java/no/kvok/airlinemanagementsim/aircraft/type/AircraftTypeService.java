@@ -1,6 +1,7 @@
 package no.kvok.airlinemanagementsim.aircraft.type;
 
-import no.kvok.airlinemanagementsim.utils.CSVUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.context.annotation.Bean;
@@ -10,16 +11,19 @@ import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.File;
-import java.time.LocalDate;
-import java.util.ArrayList;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 
 @Service
 public class AircraftTypeService {
 
     private final AircraftTypeRepository repository;
+    private final Logger logger = LoggerFactory.getLogger(AircraftTypeService.class);
+
 
     public AircraftTypeService(AircraftTypeRepository repository) {
         this.repository = repository;
@@ -35,72 +39,26 @@ public class AircraftTypeService {
         return repository.findAircraftTypeByIcaoCode(code);
     }
 
-    public boolean queryAircraftTypeExists(String code){
-        return repository.existsById(code);
-    }
+
+    private final String folderPrefix = "src/main/resources/external/aircraft";
 
     @Bean
     ApplicationRunner aircraftTypePopulator(AircraftTypeRepository repository,ObjectMapper mapper) {
         return _ -> {
-            if (repository.existsById("A319")){ // random ID, but works for confirming the existence of documents in the db.
-
-                System.out.println("Skipping population of aircraft");
+            if (repository.findAircraftTypeByIcaoCode("A318") != null){ // random ID, but works for confirming the existence of documents in the db.
+                logger.info("Skipping population of aircraft types");
             }
             else{
                 // Using the ICAO code as the key.
                 Map<String, AircraftType> aircraftTypeMap = new HashMap<>();
-                try{
-
-                    // Acquired from: https://www.icao.int/operational-safety/doc-8643-aircraft-type-designators/search
-                    File completeIcaoFile = new File("src/main/resources/external/aircraft/AircraftTypes.json");
-                    JsonNode icaoNodes = mapper.readTree(completeIcaoFile);
-                    for (JsonNode node : icaoNodes){
-                        aircraftTypeMap.put(node.get("Designator").asString(),new AircraftType(new AircraftTypeDTO(node)));
+                try(Stream<Path> files = Files.walk(new File(folderPrefix).toPath())){
+                    Stream<Path> aircraftFiles = files.filter(path -> path.getFileName().toString().endsWith(".json"));
+                    for (Path path: aircraftFiles.toList()){
+                        JsonNode typeNode = mapper.readTree(path);
+                        AircraftTypeDTO dto = new AircraftTypeDTO(typeNode.get(0));
+                        aircraftTypeMap.put(dto.getIcaoCode(),new AircraftType(dto));
                     }
-
-                    // Manually collected...
-                    File aircraftTypeLiveryFile = new File("src/main/resources/external/aircraft/liveries/aircraft_liveries.csv");
-                    Map<String,List<AircraftType.LiveryInformation>> liveryMap = new HashMap<>();
-                    Map<String,Integer> headers = CSVUtils.getColumnIndexes(aircraftTypeLiveryFile);
-
-                    CSVUtils.performAction(aircraftTypeLiveryFile,line -> {
-                        List<String> lines = CSVUtils.parseLine(line);
-                        AircraftType.LiveryInformation info = new AircraftType.LiveryInformation(
-                                lines.get(headers.get("specific_engine")),
-                                lines.get(headers.get("wing_end")),
-                                lines.get(headers.get("name")),
-                                lines.get(headers.get("landed_url")),
-                                lines.get(headers.get("flight_url"))
-                                );
-
-                        if (!liveryMap.containsKey(lines.get(headers.get("icao")))){
-                            liveryMap.put(lines.get(headers.get("icao")),new ArrayList<>());
-                            liveryMap.get(lines.get(headers.get("icao"))).add(info);
-                        }
-                        else {
-                            liveryMap.get(lines.get(headers.get("icao"))).add(info);
-                        }
-                    });
-                    for (String key: liveryMap.keySet()){
-
-                        aircraftTypeMap.get(key).setLiveryInformation(liveryMap.get(key));
-                    }
-                    // Information collected from Jane's All the World's Aircraft
-                    File developmentMilestonesFile = new File("src/main/resources/external/aircraft/janes_development_milestones.csv");
-                    Map<String,Integer> milestoneHeaders = CSVUtils.getColumnIndexes(developmentMilestonesFile);
-                    CSVUtils.performAction(developmentMilestonesFile, line ->{
-                        List<String> lines = CSVUtils.parseLine(line);
-                        AircraftType.DevelopmentMilestones developmentMilestones = new AircraftType.DevelopmentMilestones(
-                                CSVUtils.parseDate(lines.get(milestoneHeaders.get("rolled_out"))),
-                                CSVUtils.parseDate(lines.get(milestoneHeaders.get("first_flight"))),
-                                CSVUtils.parseDate(lines.get(milestoneHeaders.get("certification"))),
-                                CSVUtils.parseDate(lines.get(milestoneHeaders.get("entered_service")))
-                        );
-                        if (aircraftTypeMap.containsKey(lines.get(milestoneHeaders.get("icao")))){
-                            aircraftTypeMap.get(lines.get(milestoneHeaders.get("icao"))).setDevelopmentMilestones(developmentMilestones);
-                        }
-                    });
-
+                    logger.info("Finished populating {} aircraft",aircraftTypeMap.size());
                     repository.saveAll(aircraftTypeMap.values());
                 } catch (JacksonException e) {
                     throw new RuntimeException(e);
