@@ -1,4 +1,0 @@
-icao,name,variant,wing_end,specific_engine,flight_url,landed_url
-B763,UPS,F,winglet,,images/airplanes/boeing/767/300/767_300f_ups_flight.png,images/airplanes/boeing/767/300/767_300f_ups_landed.png
-A306,UPS,F,regular,,images/airplanes/airbus/a300/600/a300_600f_ups_flight.png,images/airplanes/airbus/a300/600/a300_600f_ups_landed.png
-A359,Base,F,sharklet,,images/airplanes/airbus/a350/f/a350f_base_flight.png,images/airplanes/airbus/a350/f/a350f_base_landed.png
