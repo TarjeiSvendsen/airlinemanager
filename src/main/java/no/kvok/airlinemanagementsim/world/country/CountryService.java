@@ -5,18 +5,13 @@ import no.kvok.airlinemanagementsim.utils.CSVUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationRunner;
-import org.springframework.boot.logging.logback.LogbackLoggingSystem;
 import org.springframework.context.annotation.Bean;
-import org.springframework.data.geo.Box;
-import org.springframework.data.geo.Point;
+
 import org.springframework.stereotype.Service;
 import tools.jackson.core.JacksonException;
-import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.ObjectMapper;
 
 import java.io.File;
 import java.time.Instant;
-import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
