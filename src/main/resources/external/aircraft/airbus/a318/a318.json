@@ -1,0 +1,152 @@
+{
+    "model": "A318",
+    "variant": "100",
+    "family": "A320",
+    "icaoCode": "A318",
+    "iataCode": "",
+    "manufacturer": "Airbus",
+    "wtc": "M",
+    "wtg": "M",
+    "weight": {
+      "mtow": 59000,
+      "empty": 39035,
+      "maxFuelWeight": 19159,
+      "maxPayload": 15100
+    },
+    "fuel": {
+      "standardCapacityL": 23860
+    },
+    "options": [
+       {
+         "type": "winglets",
+         "description": "",
+         "wingspanAdditionM": 1.71,
+         "availableFromDate": "2013-01-01",
+         "fuelUseReductionDelta": 0.85,
+         "rangeIncreaseDelta": 1.15,
+         "installCost": 0
+      },
+      {
+        "type": "fuelTank",
+        "description": "",
+        "fuelCapacityIncreaseL": 2000,
+        "weightIncreaseKg": 1500,
+        "availableFromDate": "2013-01-01",
+        "installCost": 0
+      }
+    ],
+    "pricing": {
+      "new": 74.3,
+      "used": {
+        "basePrice": 0,
+        "ageOffset": 0
+      }
+    },
+    "crew": {
+      "pilots": 2,
+      "cabin": 3
+    },
+    "passengers": {
+      "maxCertified": 136
+    },
+    "subVariants": {
+      "ACJ318": {
+      },
+      "ACJ318 Elite": {
+
+      }
+    },
+    "dimensions": {
+      "length": 31.45,
+      "height": 12.51
+
+    },
+    "wingspan": 34.09,
+    "engineAmount":2,
+    "engineOptions": {
+      "CFM56-5B8/P": {
+        "name": "CFM56-5B8/P",
+        "manufacturer": "CFMI",
+        "fuelKgPerKm": 22.162,
+        "range": 5333,
+        "thrustKN": 96.1,
+        "landingDistance": 1355,
+        "takeoffDistance": 1631,
+        "priceIncrease": 0
+      },
+      "CFM56-5B9/P": {
+        "name": "CFM56-5B9/P",
+        "manufacturer": "CFMI",
+        "fuelKgPerKm": 22.54,
+        "range": 5333,
+        "thrustKN": 103.6,
+        "landingDistance": 1355,
+        "takeoffDistance": 1631,
+        "priceIncrease": 0
+      },
+      "PW6122A": {
+        "name": "PW6122A",
+        "manufacturer": "P&W",
+        "fuelKgPerKm": 23.32,
+        "range": 5222,
+        "thrustKN": 98.3,
+        "landingDistance": 1332,
+        "takeoffDistance": 1670,
+        "priceIncrease": 0
+
+      },
+      "PW6124A": {
+        "name": "PW6124A",
+        "manufacturer": "P&W",
+        "fuelKgPerKm": 23.74,
+        "range": 5222,
+        "thrustKN": 105.9,
+        "landingDistance": 1332,
+        "takeoffDistance": 1670,
+        "priceIncrease": 0
+
+      }
+    },
+    "developmentMilestones": {
+      "launchDate": "",
+      "firstOrder": "",
+      "firstFlight": "",
+      "firstDelivery": "",
+      "certification": "",
+      "enteredService": ""
+
+    },
+    "productionStats": {
+      "delivered": 0,
+      "backlog": 0,
+      "ordered": 0,
+      "productionStart": "",
+      "productionEnd": ""
+    },
+    "liveryInfo": {
+      "baseLocation": "src/main/resources/assets/liveries/templates/airbus/a318",
+      "engineOptions": [
+        {"name": "CFM56-5B8/P","short": "CFM"},
+        {"name": "CFM56-5B9/P","short": "CFM"},
+        {"name": "PW6122A","short": "PW"},
+        {"name": "PW6124A","short": "PW"}
+      ],
+      "flag": {
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "size": {
+          "width": 24,
+          "height": 20
+        }
+      },
+      "text":{
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "size": 30
+      }
+    }
+}
