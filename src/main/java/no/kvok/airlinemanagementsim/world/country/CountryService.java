@@ -65,14 +65,6 @@ public class CountryService {
                         }
                     });
 
-                    // Acquired from: https://www.kaggle.com/datasets/warnely/warnely-country-risk-dataset
-                    File travelRiskFile = new File(folderPrefix + "/travel_risk.csv");
-                    CSVUtils.performAction(travelRiskFile, (line) -> {
-                        List<String> params = CSVUtils.parseLine(line);
-                        if (countries.containsKey(params.get(1))) {
-                            countries.get(params.get(1)).setTravelRisk(new Country.TravelRisk(Integer.parseInt(params.get(4)), params.get(5)));
-                        }
-                    });
                     Instant timeAfter = Instant.now();
 
                     logger.info("Populated {} countries in {} ms", countries.size(),timeAfter.getEpochSecond() - timeBefore.getEpochSecond());
