@@ -112,20 +112,6 @@ public class CSVUtils {
     }
 
     /**
-     * Temporary method to just return null when encountering an empty string,
-     * as of now, only needed due to incomplete development milestones file.
-     * @param part the part of the csv line to parse
-     * @return either a LocalDate, or null, depending on if the string is empty.
-     */
-    public static LocalDate parseDate(String part){
-        if (part.isEmpty()){
-            return null;
-        }
-        else return LocalDate.parse(part);
-    }
-
-
-    /**
      * Performs an action on the String provided by reading the supplied file.
      * @param file the supplied csv file
      * @param action the action to perform on the string, most likely has to processed by {@link  CSVUtils#parseLine} first.
