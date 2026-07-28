@@ -4,6 +4,8 @@ import no.kvok.airlinemanagementsim.utils.AirportUtils;
 import no.kvok.airlinemanagementsim.utils.CSVUtils;
 import no.kvok.airlinemanagementsim.world.airport.runways.Runway;
 import no.kvok.airlinemanagementsim.world.airport.runways.RunwayDTO;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.context.annotation.Bean;
@@ -21,6 +23,7 @@ import java.util.stream.Stream;
 @Service
 public class AirportService{
 
+    private final Logger logger = LoggerFactory.getLogger(AirportService.class);
     private final AirportRepository airportRepository;
 
 
@@ -64,12 +67,8 @@ public class AirportService{
         Stream<Airport> airports = airportRepository.findAllByLocationWithin(shape);
         airports = AirportUtils.filterStreamBasedOnRequestParams(airports,requestParams);
         List<AirportController.MinimalAirportDTO> airportDTOS = new ArrayList<>();
-        airports.forEach(airport -> airportDTOS.add(new AirportController.MinimalAirportDTO(airport.getIcaoCode(),airport.getLocation())));
+        airports.forEach(airport -> airportDTOS.add(new AirportController.MinimalAirportDTO(airport.getName(),airport.getIataCode(),airport.getIcaoCode(),airport.getLocation())));
         return airportDTOS;
-    }
-
-    public List<Airport> findAll(){
-        return airportRepository.findAll();
     }
 
 
@@ -79,10 +78,9 @@ public class AirportService{
      */
     @Bean
     ApplicationRunner airportPopulator(AirportRepository repository) {
-        return args -> {
+        return _ -> {
             if (repository.existsById("ZHCC")){ // random ass ID, but should still work for confirming the existence of documents in the db.
-
-                System.out.println("Skipping population of airports");
+                logger.info("Skipping population of airports");
             }
             else{
                 Map<String, Airport> airportMap = new HashMap<>();
@@ -102,6 +100,8 @@ public class AirportService{
                         airportMap.get(dto.airport).addRunway(new Runway(dto));
                     });
                     Stream<Airport> airportStream = filterAirportStream(airportMap);
+
+                    logger.info("Finished populating {} airports",airportMap.size());
 
                     repository.saveAll(airportStream.toList());
                 } catch (JacksonException e) {
