@@ -10,6 +10,7 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.context.annotation.Bean;
 import org.springframework.data.geo.Shape;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import tools.jackson.core.JacksonException;
 
@@ -18,6 +19,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
 
 @Service
@@ -76,11 +78,12 @@ public class AirportService{
      * Populates MongoDB database with airport and country details.
      * @param repository airportDetails Repository
      */
+    @Async
     @Bean
-    ApplicationRunner airportPopulator(AirportRepository repository) {
-        return _ -> {
+    CompletableFuture<String> airportPopulator(AirportRepository repository) {
             if (repository.existsById("ZHCC")){ // random ass ID, but should still work for confirming the existence of documents in the db.
-                logger.info("Skipping population of airports");
+                logger.info("Skipping ingestion of airports");
+                return CompletableFuture.completedFuture("Skipping ingestion of airports");
             }
             else{
                 Map<String, Airport> airportMap = new HashMap<>();
@@ -101,14 +104,14 @@ public class AirportService{
                     });
                     Stream<Airport> airportStream = filterAirportStream(airportMap);
 
-                    logger.info("Finished populating {} airports",airportMap.size());
+                    logger.info("Finished ingesting {} airports",airportMap.size());
 
                     repository.saveAll(airportStream.toList());
+                    return CompletableFuture.completedFuture("Finished ingesting airports");
                 } catch (JacksonException e) {
                     throw new RuntimeException(e);
                 }
             }
-        };
     }
 
     private static Stream<Airport> filterAirportStream(Map<String, Airport> airportMap) {

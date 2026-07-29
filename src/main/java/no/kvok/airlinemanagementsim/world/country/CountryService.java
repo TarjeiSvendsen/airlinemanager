@@ -7,14 +7,15 @@ import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import tools.jackson.core.JacksonException;
 
 import java.io.File;
-import java.time.Instant;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 
 
 @Service
@@ -38,14 +39,15 @@ public class CountryService {
 
     private final String folderPrefix = "src/main/resources/external/countries";
 
+    @Async
     @Bean
-    ApplicationRunner countryPopulator(CountryRepository repository) {
-        return _ -> {
+    CompletableFuture<String> countryPopulator(CountryRepository repository) {
+
             if (repository.existsById("NO")){
-                System.out.println("Skipping population of countries");
+                logger.info("Skipping ingestion of countries");
+                return CompletableFuture.completedFuture("Skipping ingestion of countries");
             }
             else{
-                Instant timeBefore = Instant.now();
                 Map<String,Country> countries = new HashMap<>(300);
                 try {
                     // Acquired from: https://github.com/lukes/ISO-3166-Countries-with-Regional-Codes/blob/master/all/all.csv
@@ -65,14 +67,13 @@ public class CountryService {
                         }
                     });
 
-                    Instant timeAfter = Instant.now();
-
-                    logger.info("Populated {} countries in {} ms", countries.size(),timeAfter.getEpochSecond() - timeBefore.getEpochSecond());
+                    logger.info("Finished ingesting {} countries", countries.size());
                     repository.saveAll(countries.values());
+                    return CompletableFuture.completedFuture("Finished ingesting countries");
+
                 } catch (JacksonException e) {
                     throw new RuntimeException(e);
                 }
             }
-        };
     }
 }
