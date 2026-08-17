@@ -83,35 +83,6 @@ public class CSVUtils {
     }
 
     /**
-     * Similar to {@link CSVUtils#getColumnIndexesFromHeader(String)}}, but allows the column headers to be fetched by index instead.
-     * @param file the csv file
-     * @return a map with the column index as keys, and the name as the value.
-     */
-    public static Map<Integer,String> getColumnHeaderIndexes(File file){
-        try( BufferedReader reader = new BufferedReader(new FileReader(file))){
-            String columns = reader.readLine();
-            return getColumnHeaderIndexes(columns);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-
-    }
-
-    /**
-     * Similar to {@link CSVUtils#getColumnIndexesFromHeader(String)}}, but allows the column headers to be fetched by index instead.
-     * @param columns the header of the csv file.
-     * @return a map with the column index as keys, and the name as the value.
-     */
-    public static Map<Integer,String> getColumnHeaderIndexes(String columns){
-        String[] columnsSplit = columns.split(",");
-        Map<Integer,String> columnKeys = new HashMap<>(columnsSplit.length);
-        for (int i = 0; i < columnsSplit.length; i++) {
-            columnKeys.put(i,columnsSplit[i]);
-        }
-        return columnKeys;
-    }
-
-    /**
      * Performs an action on the String provided by reading the supplied file.
      * @param file the supplied csv file
      * @param action the action to perform on the string, most likely has to processed by {@link  CSVUtils#parseLine} first.
