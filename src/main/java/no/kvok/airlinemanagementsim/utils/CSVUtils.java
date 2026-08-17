@@ -23,7 +23,7 @@ public class CSVUtils {
      * @param line the line to parse.
      * @return a list of strings.
      */
-    public static List<String> parseLine(String line) {
+    public static List<String> parseLine(String line,char delimiter) {
         List<String> values = new ArrayList<>();
         boolean inQuotes = false;
         StringBuilder currentValue = new StringBuilder();
@@ -31,7 +31,7 @@ public class CSVUtils {
         for (char c : line.toCharArray()) {
             if (c == '"') {
                 inQuotes = !inQuotes;
-            } else if (c == ',' && !inQuotes) {
+            } else if (c == delimiter && !inQuotes) {
                 values.add(currentValue.toString());
                 currentValue.setLength(0);
             } else {

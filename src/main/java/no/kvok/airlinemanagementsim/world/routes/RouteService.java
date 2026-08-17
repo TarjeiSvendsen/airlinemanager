@@ -4,7 +4,6 @@ package no.kvok.airlinemanagementsim.world.routes;
 import no.kvok.airlinemanagementsim.utils.CSVUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.boot.ApplicationRunner;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.context.annotation.Bean;
 import org.springframework.scheduling.annotation.Async;
@@ -52,7 +51,7 @@ public class RouteService {
                 List<PredefinedRoute> routes = new ArrayList<>(36000);
                 Map<String,Integer> headers  = CSVUtils.getColumnIndexes(travelData);
                 CSVUtils.performAction(travelData, line -> {
-                    List<String> stats = CSVUtils.parseLine(line);
+                    List<String> stats = CSVUtils.parseLine(line,',');
                     String routeId = stats.get(headers.get("ORIG")) + ":" + stats.get(headers.get("DEST"));
                     PredefinedRoute route = new PredefinedRoute(routeId,
                             stats.get(headers.get("ORIG")),
